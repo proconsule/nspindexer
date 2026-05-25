@@ -351,3 +351,4 @@ if (isset($_GET["config"])) {
 }
 
 require 'page.html';
+
