@@ -1,0 +1,13 @@
+services:
+  apache:
+    env_file:
+      - .env
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8079:80"
+    volumes:
+      - ./:/var/www/html
+      - ./storage:/var/www/html/switch/data/games
+      - ./prod_keys/prod.keys:/app/prod.keys:ro

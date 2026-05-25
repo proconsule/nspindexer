@@ -1,6 +1,6 @@
 <?php
 
-require 'config.default.php';
+//require 'config.default.php';
 if (file_exists('config.php')) {
     require 'config.php';
 }

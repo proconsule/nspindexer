@@ -2,21 +2,31 @@
 
 /*
  *
- * NSP Indexer, by proconsule and jangrewe
+ * NSP Indexer, by pro'consule and jangrewe
  * https://github.com/proconsule/nspindexer
  *
  */
 
+require 'lib/Setup.php';
 require 'lib/NSP.php';
 require 'lib/XCI.php';
 require 'lib/Utils.php';
-require 'config.default.php';
+$setup = new Setup(dirname( __FILE__ ) . '/.env');
 
-define('REGEX_TITLEID', '0100[0-9A-F]{12}');
-define('REGEX_TITLEID_BASE', '0100[0-9A-F]{8}[02468ACE]000');
-define('REGEX_TITLEID_UPDATE', '0100[0-9A-F]{9}800');
+define('REGEX_TITLEID', $setup->get_env_key('REGEX_TITLEID'));
+define('REGEX_TITLEID_BASE', $setup->get_env_key('REGEX_TITLEID_BASE'));
+define('REGEX_TITLEID_UPDATE', $setup->get_env_key('REGEX_TITLEID_UPDATE'));
+define('CACHE_DIR', $setup->get_env_key('CACHE_DIR'));
 
-define("CACHE_DIR", './cache');
+$gameDir = $setup->get_env_key('GAME_DIR');
+$contentUrl = $setup->get_env_key('CONTENT_URL');
+$allowedExtensions = explode(",", $setup->get_env_key('ALLOWED_EXTENSIONS'));
+$enableNetInstall = $setup->get_env_key('ENABLE_NET_INSTALL');
+$enableRename = $setup->get_env_key('ENABLE_RENAME');
+$switchIp = $setup->get_env_key('CONSOLE_IP_ADDRESS');
+$netInstallSrc = $setup->get_env_key('NET_INSTALL_SRC');
+$keyFile = $setup->get_env_key('KEY_FILE');
+
 if (!file_exists(CACHE_DIR)) {
     if (!@mkdir(CACHE_DIR)) {
         echo "Could not create the cache directory '" . CACHE_DIR . "', please make sure your webserver has write permission to the local directory.";

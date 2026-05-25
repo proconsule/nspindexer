@@ -2,7 +2,7 @@
 
 require_once "PFS0.php";
 
-require_once dirname(__FILE__) . '/../config.default.php';
+//require_once dirname(__FILE__) . '/../config.default.php';
 if (file_exists(dirname(__FILE__) . '/../config.php')) {
     require_once dirname(__FILE__) . '/../config.php';
 }

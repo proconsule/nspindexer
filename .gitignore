@@ -8,3 +8,8 @@ prod.keys
 # IntelliJ IDEA
 .idea
 *.iml
+
+.env
+prod_keys/**
+!prod_keys/.keep
+storage/
