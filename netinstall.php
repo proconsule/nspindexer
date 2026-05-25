@@ -1,9 +1,11 @@
 <?php
 
-//require 'config.default.php';
-if (file_exists('config.php')) {
-    require 'config.php';
-}
+
+require 'lib/Setup.php';
+$setup = new Setup(dirname( __FILE__ ) . '/.env');
+
+$contentUrl = $setup->get_env_key('CONTENT_URL');
+$netInstallSrc = $setup->get_env_key('NET_INSTALL_SRC');
 
 if (!$netInstallSrc) {
     $netInstallSrc = $_SERVER['SERVER_ADDR'] . ':' . $_SERVER['SERVER_PORT'];

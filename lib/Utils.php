@@ -1,8 +1,6 @@
 <?php
 
 require_once "PFS0.php";
-require 'lib/Setup.php';
-$setup = new Setup(dirname( __FILE__ ) . '/.env');
 
 $gameDir = $setup->get_env_key('GAME_DIR');
 $contentUrl = $setup->get_env_key('CONTENT_URL');

@@ -8,10 +8,11 @@
  */
 
 require 'lib/Setup.php';
+$setup = new Setup(dirname( __FILE__ ) . '/.env');
 require 'lib/NSP.php';
 require 'lib/XCI.php';
 require 'lib/Utils.php';
-$setup = new Setup(dirname( __FILE__ ) . '/.env');
+
 
 define('REGEX_TITLEID', $setup->get_env_key('REGEX_TITLEID'));
 define('REGEX_TITLEID_BASE', $setup->get_env_key('REGEX_TITLEID_BASE'));
